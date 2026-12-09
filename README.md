@@ -15,8 +15,7 @@ Queria の公開データセット reinfolib・e_stat・japan_address_code を�
 | --- | --- |
 | [不動産情報ライブラリ](https://www.reinfolib.mlit.go.jp/)（国土交通省） | `reinfolib.main.mart_land_prices`、`reinfolib.main.mart_trade_prices` |
 | [国勢調査 町丁・字等別境界データ](https://www.e-stat.go.jp/gis)（総務省統計局、令和2年） | `e_stat.boundary.small_area` |
-| [アドレス・ベース・レジストリ](https://dataset.address-br.digital.go.jp/)（デジタル庁） | `japan_address_code.main.trade_district_small_area`、`japan_address_code.main.hellowork_city` |
-| [都道府県労働局（労働基準監督署、公共職業安定所）所在地一覧](https://www.mhlw.go.jp/kouseiroudoushou/shozaiannai/roudoukyoku/index.html)（厚生労働省） | `japan_address_code.main.hellowork_city` |
+| [アドレス・ベース・レジストリ](https://dataset.address-br.digital.go.jp/)（デジタル庁） | `japan_address_code.main.trade_district_small_area` |
 
 - 元データの利用規約に従います
 - 不動産情報ライブラリ: 「このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。」
@@ -26,8 +25,6 @@ Queria の公開データセット reinfolib・e_stat・japan_address_code を�
 | テーブル | 内容 |
 | --- | --- |
 | `land_price.price_by_small_area_annual` | 町丁目ごとの地価の目安。1 行が国勢調査の小地域 1 つの 1 年 |
-| `land_price.trade_districts` | japan_address_code の `main.trade_district_small_area` に移しました。2026 年 12 月末に削除します |
-| `hellowork.jurisdictions` | japan_address_code の `main.hellowork_city` に移しました。2026 年 12 月末に削除します |
 
 ## 使い方
 
