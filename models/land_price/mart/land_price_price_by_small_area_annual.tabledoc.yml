@@ -1,16 +1,25 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 町丁目別の地価
-description: |-
-  町丁目ごとの地価の目安です。1 行が国勢調査の小地域 1 つの 1 年です。
+title:
+  ja: 町丁目別の地価
+  en: Land prices by town (chome), annual
+description:
+  ja: |-
+    町丁目ごとの地価の目安です。1 行は、国勢調査の小地域 1 つの 1 年分です。
 
-  - 値は町（key_code の先頭 9 桁）ごとにまとめていて、同じ町の丁目には同じ値が入ります
-  - 取引の値はその年までの 3 年分です。trade_count を町をまたいで合計すると取引の数より多くなります
-  - 件数が少ない町の値は目安になりません。land_point_count と trade_count と一緒に見てください
+    - 値は町（key_code の先頭 9 桁）ごとに集計しているため、同じ町の丁目には同じ値が入ります
+    - 取引の値は、その年までの 3 年分です。trade_count を町をまたいで合計すると、実際の取引件数より多くなります
+    - 件数が少ない町の値は、目安として使えません。land_point_count と trade_count も確認してください
+  en: |-
+    Approximate land prices for each town (chome). Each row covers one small area of the Population Census for one year.
+
+    - Values are aggregated by town (the first 9 digits of key_code), so all chome in the same town share the same values.
+    - Trade values cover the three years up to the given year. Summing trade_count across towns therefore counts some transactions more than once.
+    - Values for towns with few observations are not reliable. Check land_point_count and trade_count as well.
 sources: [reinfolib, gis]
 columns:
   - name: key_code
     title: 小地域コード
-    description: e_stat の境界・国勢調査のテーブルと同じ
+    description: e_stat の境界・国勢調査のテーブルの小地域コードと同じです
     entity: small_area
   - name: prefecture_code
     title: 都道府県コード
@@ -20,7 +29,7 @@ columns:
     entity: city
   - name: town_code
     title: 町コード
-    description: key_code の先頭 9 桁。値はこの単位でまとめています
+    description: key_code の先頭 9 桁。値はこの単位で集計しています
   - name: area_name
     title: 町丁目名
   - name: year
@@ -31,7 +40,7 @@ columns:
     description: 町の中にある地価公示・地価調査の地点の数
   - name: land_price_median_yen_per_m2
     title: 地点価格の中央値
-    description: 円/㎡。住宅地・商業地などを合わせた中央値
+    description: 円/㎡。住宅地・商業地などを合わせた地点の中央値
   - name: land_change_rate_median
     title: 対前年変動率の中央値
     description: '%'
@@ -47,7 +56,7 @@ columns:
     description: 円/㎡
   - name: trade_count
     title: 土地の取引件数
-    description: その年までの 3 年分。宅地(土地) の取引だけ
+    description: その年までの 3 年分。宅地（土地）の取引だけが対象
   - name: trade_unit_price_median_yen_per_m2
     title: 土地の取引の㎡単価の中央値
     description: 円/㎡。その年までの 3 年分
