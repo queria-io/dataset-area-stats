@@ -61,7 +61,5 @@ update_frequency: monthly
 schemas:
   - name: land_price
     title: 地価
-  - name: hellowork
-    title: ハローワーク
 
 synonyms: [地域統計, エリア指標, 町丁目別 地価, 地価 相場]

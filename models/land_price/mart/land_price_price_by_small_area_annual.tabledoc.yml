@@ -29,7 +29,7 @@ columns:
   - name: land_point_count
     title: 地点数
     description: 町の中にある地価公示・地価調査の地点の数
-  - name: land_price_median
+  - name: land_price_median_yen_per_m2
     title: 地点価格の中央値
     description: 円/㎡。住宅地・商業地などを合わせた中央値
   - name: land_change_rate_median
@@ -37,17 +37,17 @@ columns:
     description: '%'
   - name: residential_point_count
     title: 住宅地の地点数
-  - name: residential_price_median
+  - name: residential_price_median_yen_per_m2
     title: 住宅地の価格の中央値
     description: 円/㎡
   - name: commercial_point_count
     title: 商業地の地点数
-  - name: commercial_price_median
+  - name: commercial_price_median_yen_per_m2
     title: 商業地の価格の中央値
     description: 円/㎡
   - name: trade_count
     title: 土地の取引件数
     description: その年までの 3 年分。宅地(土地) の取引だけ
-  - name: trade_unit_price_median
+  - name: trade_unit_price_median_yen_per_m2
     title: 土地の取引の㎡単価の中央値
     description: 円/㎡。その年までの 3 年分
