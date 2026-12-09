@@ -5,7 +5,7 @@
 - 地点の値を地域にまとめたもの（地価公示の地点を町丁目ごとに、など）
 - いくつかのデータセットを合わせたもの
 
-元のデータセットがすでに地域コードで持っている値（国勢調査の小地域の人口など）は収録しません。元のデータセットを読んでください。名前や地区を地域コードに当てる対応表は japan_address_code（住所コード対応表）にあります。スキーマはテーマ（地価なら `land_price`）、テーブルは地域の単位（町丁目なら `small_area`）です。
+元のデータセットがすでに地域コードで持っている値（国勢調査の小地域の人口など）は収録しません。元のデータセットを読んでください。名前や地区を地域コードに当てる対応表は japan_address_code（住所コード対応表）にあります。スキーマはテーマ（地価なら `land_price`）、テーブルは `<何の値>_by_<地域の単位>`（町丁目の地価なら `price_by_small_area_annual`）です。
 
 ## 出典と利用条件
 
@@ -25,22 +25,22 @@ Queria の公開データセット reinfolib・e_stat・japan_address_code を�
 
 | テーブル | 内容 |
 | --- | --- |
-| `land_price.small_area` | 町丁目ごとの地価の目安。1 行が国勢調査の小地域 1 つの 1 年 |
-| `land_price.trade_district` | japan_address_code の `main.trade_district_small_area` に移しました。2026 年 12 月末に削除します |
-| `hellowork.municipality` | japan_address_code の `main.hellowork_city` に移しました。2026 年 12 月末に削除します |
+| `land_price.price_by_small_area_annual` | 町丁目ごとの地価の目安。1 行が国勢調査の小地域 1 つの 1 年 |
+| `land_price.trade_districts` | japan_address_code の `main.trade_district_small_area` に移しました。2026 年 12 月末に削除します |
+| `hellowork.jurisdictions` | japan_address_code の `main.hellowork_city` に移しました。2026 年 12 月末に削除します |
 
 ## 使い方
 
 2025 年の新宿区の町丁目ごとの住宅地の地価:
 
 ```sql
-SELECT key_code, area_name, residential_price_median, residential_point_count
-FROM area_stats.land_price.small_area
+SELECT key_code, area_name, residential_price_median_yen_per_m2, residential_point_count
+FROM area_stats.land_price.price_by_small_area_annual
 WHERE city_code = '13104' AND year = 2025
 ORDER BY key_code;
 ```
 
-## 町丁目別の地価（land_price.small_area）の作り方
+## 町丁目別の地価（land_price.price_by_small_area_annual）の作り方
 
 - 地価公示・地価調査の地点の価格（`reinfolib.main.mart_land_prices`）と、土地だけの取引（宅地(土地)）の㎡単価（`reinfolib.main.mart_trade_prices`）を、町（`key_code` の先頭 9 桁。丁目をまとめた単位）ごとにまとめます。同じ町の丁目には同じ値が入ります
 - 地点は位置で町に入れます。取引は位置を地区（大字・町）までしか持たないため、japan_address_code の `main.trade_district_small_area` で地区を小地域に当て、地区の町すべてに同じ取引を入れます。そのため `trade_count` を町をまたいで合計すると、取引の数より多くなります

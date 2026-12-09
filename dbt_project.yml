@@ -6,6 +6,10 @@ profile: "area_stats"
 model-paths: ["models"]
 macro-paths: ["macros", "shared/macros"]
 
+vars:
+  # 公開名からスキーマ名・データセット名・mart_ を外す (shared/macros/generate_alias_name.sql)
+  public_names: true
+
 clean-targets:
   - "target"
   - "dbt_packages"
