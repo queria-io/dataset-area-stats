@@ -13,9 +13,9 @@ Queria の公開データセット reinfolib・e_stat・japan_address_code を�
 
 | 原典 | 使うテーブル |
 | --- | --- |
-| [不動産情報ライブラリ](https://www.reinfolib.mlit.go.jp/)（国土交通省） | `reinfolib.main.mart_land_prices`、`reinfolib.main.mart_trade_prices` |
-| [国勢調査 町丁・字等別境界データ](https://www.e-stat.go.jp/gis)（総務省統計局、令和2年） | `e_stat.boundary.small_area` |
-| [アドレス・ベース・レジストリ](https://dataset.address-br.digital.go.jp/)（デジタル庁） | `japan_address_code.main.trade_district_small_area` |
+| [不動産情報ライブラリ](https://www.reinfolib.mlit.go.jp/)（国土交通省） | `reinfolib.real_estate.land_prices`、`reinfolib.real_estate.trade_prices` |
+| [国勢調査 町丁・字等別境界データ](https://www.e-stat.go.jp/gis)（総務省統計局、令和2年） | `e_stat.boundary.small_area_boundaries` |
+| [アドレス・ベース・レジストリ](https://dataset.address-br.digital.go.jp/)（デジタル庁） | `japan_address_code.real_estate.trade_district_small_areas` |
 
 - 元データの利用規約に従います
 - 不動産情報ライブラリ: 「このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。」
@@ -39,8 +39,8 @@ ORDER BY key_code;
 
 ## 町丁目別の地価（land_price.price_by_small_area_annual）の作り方
 
-- 地価公示・地価調査の地点の価格（`reinfolib.main.mart_land_prices`）と、土地だけの取引（宅地(土地)）の㎡単価（`reinfolib.main.mart_trade_prices`）を、町（`key_code` の先頭 9 桁。丁目をまとめた単位）ごとにまとめます。同じ町の丁目には同じ値が入ります
-- 地点は位置で町に入れます。取引は位置を地区（大字・町）までしか持たないため、japan_address_code の `main.trade_district_small_area` で地区を小地域に当て、地区の町すべてに同じ取引を入れます。そのため `trade_count` を町をまたいで合計すると、取引の数より多くなります
+- 地価公示・地価調査の地点の価格（`reinfolib.real_estate.land_prices`）と、土地だけの取引（宅地(土地)）の㎡単価（`reinfolib.real_estate.trade_prices`）を、町（`key_code` の先頭 9 桁。丁目をまとめた単位）ごとにまとめます。同じ町の丁目には同じ値が入ります
+- 地点は位置で町に入れます。取引は位置を地区（大字・町）までしか持たないため、japan_address_code の `real_estate.trade_district_small_areas` で地区を小地域に当て、地区の町すべてに同じ取引を入れます。そのため `trade_count` を町をまたいで合計すると、取引の数より多くなります
 - 地区名が住所の台帳にない取引と、同じ名前の大字・町が市区町村に複数ある取引は入りません
 - 取引の値はその年までの 3 年分をまとめます。取引の収録は 2005 年第 3 四半期からで、2005・2006 年と最新の年は 3 年に満たない値です
 - 件数が少ない町の値は目安になりません。`land_point_count` と `trade_count` と一緒に見てください。地点も取引もない町丁目の行はありません
