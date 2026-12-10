@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: area_stats
-title: 地域ごとの指標
-description: |-
-  町丁目・市区町村などの地域ごとの指標です。地点の値を地域にまとめたものを収録しています。
+title:
+  ja: 地域ごとの指標
+  en: Indicators by area
+description:
+  ja: |-
+    町丁目・市区町村などの地域ごとの指標です。地点の値を地域にまとめたものを収録しています。
 
-  出典：「不動産情報ライブラリ」（国土交通省）、「国勢調査 町丁・字等別境界データ」（総務省統計局）、「アドレス・ベース・レジストリ」（デジタル庁）、「都道府県労働局所在地一覧」（厚生労働省）。Queria が加工したものです。
+    出典：「不動産情報ライブラリ」（国土交通省）、「国勢調査 町丁・字等別境界データ」（総務省統計局）、「アドレス・ベース・レジストリ」（デジタル庁）、「都道府県労働局所在地一覧」（厚生労働省）。Queria が加工したものです。
+  en: |-
+    Indicators for each area, such as towns (chome) and municipalities. The dataset contains point values aggregated by area.
+
+    Source: "Real Estate Information Library" (Ministry of Land, Infrastructure, Transport and Tourism), "Population Census: Boundary Data by Town and Block" (Statistics Bureau of Japan, Ministry of Internal Affairs and Communications), "Address Base Registry" (Digital Agency), "List of Prefectural Labour Bureau Locations" (Ministry of Health, Labour and Welfare). Processed by Queria.
 image: cover.png
 topics:
   - 地域
@@ -54,7 +61,5 @@ update_frequency: monthly
 schemas:
   - name: land_price
     title: 地価
-  - name: hellowork
-    title: ハローワーク
 
 synonyms: [地域統計, エリア指標, 町丁目別 地価, 地価 相場]

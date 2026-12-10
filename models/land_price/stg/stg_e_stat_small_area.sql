@@ -1,4 +1,4 @@
-{# e_stat.boundary.small_area を読む。Queria の公開データセットの表をこのデータセットの raw とみなし、使う列だけを選ぶ #}
+{# e_stat.boundary.small_area_boundaries を読む。Queria の公開データセットの表をこのデータセットの raw とみなし、使う列だけを選ぶ #}
 
 select
     key_code,
@@ -6,4 +6,4 @@ select
     city_code,
     area_name,
     geometry
-from e_stat.boundary.small_area
+from e_stat.boundary.small_area_boundaries

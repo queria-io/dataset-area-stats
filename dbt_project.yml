@@ -6,6 +6,10 @@ profile: "area_stats"
 model-paths: ["models"]
 macro-paths: ["macros", "shared/macros"]
 
+vars:
+  # 公開名からスキーマ名・データセット名・mart_ を外す (shared/macros/generate_alias_name.sql)
+  public_names: true
+
 clean-targets:
   - "target"
   - "dbt_packages"
@@ -16,9 +20,6 @@ models:
     +materialized: table
     # 他のデータセットの表を読む stg。ビューにすると利用者の手元に無いカタログを指し、
     # テーブルにすると同じ行を 2 重に持つので、ephemeral にする
-    hellowork:
-      stg:
-        +materialized: ephemeral
     land_price:
       stg:
         +materialized: ephemeral
