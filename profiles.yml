@@ -38,11 +38,20 @@ area_stats:
           alias: reinfolib
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/reinfolib/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/e_stat/metadata.db"
           alias: e_stat
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/e_stat/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/japan_address_code/metadata.db"
           alias: japan_address_code
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/japan_address_code/tables/"
+            OVERRIDE_DATA_PATH: true
