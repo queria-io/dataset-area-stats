@@ -1,0 +1,57 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 250m メッシュ別の商業地の地価（推計）
+  en: Estimated commercial land prices by 250 m mesh
+description:
+  ja: |-
+    商業地の 1㎡ あたりの価格を、250m メッシュごとに Queria が推計した値です。公表値や鑑定評価ではありません。1 行は、商業地域・近隣商業地域がかかるメッシュか、地価公示・都道府県地価調査の商業地の地点があるメッシュ 1 つです。
+
+    - 近くの地点の価格・用途地域と容積率・人口・店舗の数・駅の乗降客数から推計しています
+    - 値は、メッシュの中心のあたりにある標準的な商業地の価格の目安です。土地の広さ、形、前の道路の幅による違いは入っていません
+    - 地価公示の商業地 6,509 地点を隠して当てたときの誤差の中央値は 13.7% です。最寄りの商業地の地点の価格をそのまま使うと 27.4% です（2026 年の地点で測った値）
+    - 低め・高めの値は、隠した地点の約 8 割が入る幅です。実際の取引価格はこれより大きく散らばります
+    - 商業地の地点から離れたメッシュは確かめられる地点が少ないため、nearest_commercial_point_distance_m も確認してください
+    - 毎月作り直し、一番新しい年の値だけを収録しています
+  en: |-
+    Commercial land prices per square meter, estimated by Queria for each 250 m mesh. These are not published prices or appraisals. Each row is one mesh that overlaps a commercial or neighborhood commercial zone, or that contains a commercial point of the Land Market Value Publication or the Prefectural Land Price Survey.
+
+    - The estimates are based on prices at nearby points, zoning and floor area ratio, population, the number of stores, and station passengers.
+    - A value is a guide to the price of a standard commercial lot around the center of the mesh. It does not reflect lot size, lot shape, or the width of the front road.
+    - When 6,509 commercial points of the Land Market Value Publication were hidden and estimated, the median error was 13.7%. Using the price of the nearest commercial point as is gave 27.4% (measured on the 2026 points).
+    - The low and high values are the range that holds about 80% of the hidden points. Actual transaction prices vary more than this.
+    - Few points are available to check meshes far from a commercial point. Check nearest_commercial_point_distance_m as well.
+    - The table is rebuilt every month and holds only the latest year.
+sources: [reinfolib, gis, e-stat, ksj, poi]
+columns:
+  - name: mesh_code
+    title: 250m メッシュコード
+    description: 4 分の 1 地域メッシュのコード（10 桁）。e_stat.boundary.mesh_250m_boundaries と結合できます
+    entity: mesh
+  - name: prefecture_code
+    title: 都道府県コード
+    entity: prefecture
+  - name: city_code
+    title: 市区町村コード
+    description: メッシュの中心を含む市区町村。政令指定都市は区。中心が海や川のときは一番近い町丁目の市区町村で、どの町丁目とも重ならないメッシュは NULL
+    entity: city
+  - name: year
+    title: 年
+    description: 推計に使った地価公示・都道府県地価調査の地点の、一番新しい年
+  - name: estimated_price_yen_per_m2
+    title: 価格の推計値
+    description: 円/㎡。上から 3 桁に丸めています
+  - name: estimated_price_low_yen_per_m2
+    title: 価格の推計値（低め）
+    description: 円/㎡。隠した地点の約 1 割がこれより低い値でした
+  - name: estimated_price_high_yen_per_m2
+    title: 価格の推計値（高め）
+    description: 円/㎡。隠した地点の約 1 割がこれより高い値でした
+  - name: nearest_commercial_point_distance_m
+    title: 一番近い商業地の地点までの距離
+    description: m。メッシュの中心からの直線距離
+  - name: latitude
+    title: 緯度
+    description: メッシュの中心
+  - name: longitude
+    title: 経度
+    description: メッシュの中心
