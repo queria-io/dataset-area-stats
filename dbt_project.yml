@@ -23,3 +23,8 @@ models:
     land_price:
       stg:
         +materialized: ephemeral
+      # 推計の材料。公開せず、ビルドのあいだだけメモリ上のデータベースに置く (macros/build_table.sql)
+      intermediate:
+        +materialized: build_table
+        +database: memory
+        +schema: main

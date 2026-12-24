@@ -5,24 +5,29 @@ title:
   en: Indicators by area
 description:
   ja: |-
-    町丁目・市区町村などの地域ごとの指標です。地点の値を地域にまとめたものを収録しています。
+    町丁目・市区町村などの地域ごとの指標です。地点の値を地域にまとめたものと、250m メッシュごとの商業地の地価の推計値を収録しています。
 
-    出典：「不動産情報ライブラリ」（国土交通省）、「国勢調査 町丁・字等別境界データ」（総務省統計局）、「アドレス・ベース・レジストリ」（デジタル庁）、「都道府県労働局所在地一覧」（厚生労働省）。Queria が加工したものです。
+    出典：「不動産情報ライブラリ」（国土交通省）、「国勢調査 町丁・字等別境界データ」「国勢調査 地域メッシュ統計」（総務省統計局）、「国土数値情報（鉄道・駅別乗降客数）」（国土交通省）、店舗・施設（Queria の poi。自治体の営業許可の台帳・公的な施設一覧・AllThePlaces・Overture Maps Foundation の Places）、「アドレス・ベース・レジストリ」（デジタル庁）、「都道府県労働局所在地一覧」（厚生労働省）。Queria が加工したものです。
   en: |-
-    Indicators for each area, such as towns (chome) and municipalities. The dataset contains point values aggregated by area.
+    Indicators for each area, such as towns (chome) and municipalities. The dataset contains point values aggregated by area and estimated commercial land prices by 250 m mesh.
 
-    Source: "Real Estate Information Library" (Ministry of Land, Infrastructure, Transport and Tourism), "Population Census: Boundary Data by Town and Block" (Statistics Bureau of Japan, Ministry of Internal Affairs and Communications), "Address Base Registry" (Digital Agency), "List of Prefectural Labour Bureau Locations" (Ministry of Health, Labour and Welfare). Processed by Queria.
+    Source: "Real Estate Information Library" (Ministry of Land, Infrastructure, Transport and Tourism), "Population Census: Boundary Data by Town and Block" and "Population Census: Grid Square Statistics" (Statistics Bureau of Japan, Ministry of Internal Affairs and Communications), "National Land Numerical Information (railways, station passenger traffic)" (Ministry of Land, Infrastructure, Transport and Tourism), stores and facilities (Queria's poi: business license registers of local governments, public facility lists, AllThePlaces, and Places from the Overture Maps Foundation), "Address Base Registry" (Digital Agency), "List of Prefectural Labour Bureau Locations" (Ministry of Health, Labour and Welfare). Processed by Queria.
 image: cover.png
 topics:
   - 地域
   - 町丁目
   - 小地域
+  - メッシュ
   - 地価
   - ハローワーク
 language: ja
 licenses:
   - JP-GOV-STD-2.0
   - JP-DIGITAL-ADDRESS-BR
+  - JP-MLIT-NLFTP
+  - CDLA-Permissive-2.0
+  - Apache-2.0
+  - CC0-1.0
 
 sources:
   - id: reinfolib
@@ -31,6 +36,15 @@ sources:
   - id: gis
     title: 国勢調査 町丁・字等別境界データ（総務省統計局）
     url: https://www.e-stat.go.jp/gis
+  - id: e-stat
+    title: 国勢調査 地域メッシュ統計（総務省統計局）
+    url: https://www.e-stat.go.jp/
+  - id: ksj
+    title: 国土数値情報 鉄道・駅別乗降客数データ（国土交通省）
+    url: https://nlftp.mlit.go.jp/ksj/
+  - id: poi
+    title: 店舗・施設（Queria の poi。自治体の営業許可の台帳・公的な施設一覧・AllThePlaces・Overture Maps Foundation Places を突き合わせたもの）
+    url: https://queria.io/datasets/queria/poi
   - id: dataset
     title: アドレス・ベース・レジストリ（デジタル庁）
     url: https://dataset.address-br.digital.go.jp/
@@ -55,6 +69,10 @@ contributors:
     title: 厚生労働省
     url: https://www.mhlw.go.jp/
     roles: [rightsHolder]
+  - id: overturemaps
+    title: Overture Maps Foundation
+    url: https://overturemaps.org/
+    roles: [rightsHolder]
 
 spatial_coverage: [JP]
 update_frequency: monthly
@@ -62,4 +80,4 @@ schemas:
   - name: land_price
     title: 地価
 
-synonyms: [地域統計, エリア指標, 町丁目別 地価, 地価 相場]
+synonyms: [地域統計, エリア指標, 町丁目別 地価, 地価 相場, 商業地 地価, 地価 推計, 地価 メッシュ]

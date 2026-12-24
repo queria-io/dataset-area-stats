@@ -4,17 +4,21 @@
 
 - 地点の値を地域にまとめたもの（地価公示の地点を町丁目ごとに、など）
 - いくつかのデータセットを合わせたもの
+- いくつかのデータセットから推計したもの（250m メッシュごとの商業地の地価など）
 
 元のデータセットがすでに地域コードで持っている値（国勢調査の小地域の人口など）は収録しません。元のデータセットを読んでください。名前や地区を地域コードに当てる対応表は japan_address_code（住所コード対応表）にあります。スキーマはテーマ（地価なら `land_price`）、テーブルは `<何の値>_by_<地域の単位>`（町丁目の地価なら `price_by_small_area_annual`）です。
 
 ## 出典と利用条件
 
-Queria の公開データセット reinfolib・e_stat・japan_address_code を読んで作ります。
+Queria の公開データセット reinfolib・e_stat・japan_address_code・nlftp・poi を読んで作ります。
 
 | 原典 | 使うテーブル |
 | --- | --- |
-| [不動産情報ライブラリ](https://www.reinfolib.mlit.go.jp/)（国土交通省） | `reinfolib.real_estate.land_prices`、`reinfolib.real_estate.trade_prices` |
+| [不動産情報ライブラリ](https://www.reinfolib.mlit.go.jp/)（国土交通省） | `reinfolib.real_estate.land_prices`、`reinfolib.real_estate.trade_prices`、`reinfolib.urban_planning.use_districts` |
 | [国勢調査 町丁・字等別境界データ](https://www.e-stat.go.jp/gis)（総務省統計局、令和2年） | `e_stat.boundary.small_area_boundaries` |
+| [国勢調査 地域メッシュ統計](https://www.e-stat.go.jp/gis)（総務省統計局、令和2年） | `e_stat.census.population_by_mesh_250m` |
+| [国土数値情報 鉄道・駅別乗降客数](https://nlftp.mlit.go.jp/ksj/)（国土交通省） | `nlftp.railway.stations`、`nlftp.railway.passengers_by_station_annual` |
+| 店舗・施設（Queria の [poi](https://queria.io/datasets/queria/poi)。自治体の営業許可の台帳・公的な施設一覧・AllThePlaces・Overture Maps Foundation Places） | `poi.places.places` |
 | [アドレス・ベース・レジストリ](https://dataset.address-br.digital.go.jp/)（デジタル庁） | `japan_address_code.real_estate.trade_district_small_areas` |
 
 - 元データの利用規約に従います
@@ -25,6 +29,7 @@ Queria の公開データセット reinfolib・e_stat・japan_address_code を�
 | テーブル | 内容 |
 | --- | --- |
 | `land_price.price_by_small_area_annual` | 町丁目ごとの地価の目安。1 行が国勢調査の小地域 1 つの 1 年 |
+| `land_price.commercial_price_estimates_by_mesh_250m` | 250m メッシュごとの商業地の地価の推計値。1 行がメッシュ 1 つ |
 
 ## 使い方
 
@@ -37,6 +42,16 @@ WHERE city_code = '13104' AND year = 2025
 ORDER BY key_code;
 ```
 
+新宿区の、商業地の地価の推計値が高いメッシュ:
+
+```sql
+SELECT mesh_code, estimated_price_yen_per_m2, estimated_price_low_yen_per_m2, estimated_price_high_yen_per_m2
+FROM area_stats.land_price.commercial_price_estimates_by_mesh_250m
+WHERE city_code = '13104'
+ORDER BY estimated_price_yen_per_m2 DESC
+LIMIT 10;
+```
+
 ## 町丁目別の地価（land_price.price_by_small_area_annual）の作り方
 
 - 地価公示・地価調査の地点の価格（`reinfolib.real_estate.land_prices`）と、土地だけの取引（宅地(土地)）の㎡単価（`reinfolib.real_estate.trade_prices`）を、町（`key_code` の先頭 9 桁。丁目をまとめた単位）ごとにまとめます。同じ町の丁目には同じ値が入ります
@@ -44,3 +59,28 @@ ORDER BY key_code;
 - 地区名が住所の台帳にない取引と、同じ名前の大字・町が市区町村に複数ある取引は入りません
 - 取引の値はその年までの 3 年分をまとめます。取引の収録は 2005 年第 3 四半期からで、2005・2006 年と最新の年は 3 年に満たない値です
 - 件数が少ない町の値は目安になりません。`land_point_count` と `trade_count` と一緒に見てください。地点も取引もない町丁目の行はありません
+
+## 商業地の地価の推計（land_price.commercial_price_estimates_by_mesh_250m）の作り方
+
+Queria が推計した値です。公表値や鑑定評価ではありません。
+
+- 地価公示・都道府県地価調査の、それぞれ一番新しい年の全部の用途の地点で、価格を当てるモデル（LightGBM）を学習します。手がかりは、近くの地点の価格、用途地域と容積率、まわりの人口と店舗・施設の数、駅までの距離と乗降客数です。取引価格は使いません
+- 商業地域・近隣商業地域が 5% 以上を占めるメッシュと、商業地の地点があるメッシュについて、メッシュの中心で見積もります
+- 低め・高めの値は、地点を 5 組に分けて 1 組ずつ隠して当て、実際の価格の約 8 割が入る幅を、一番近い商業地の地点までの距離ごとに決めたものです
+- 計算は `estimates/commercial_price.py` にあります。ビルドのたびに、隠した地点での精度をログに出します
+
+### 精度
+
+地価公示の商業地 6,509 地点（2026 年）を隠して当てた誤差の中央値は 13.7% です。最寄りの商業地の地点の価格をそのまま使うと 27.4% です。
+
+| 一番近い商業地の地点まで | 地点 | 誤差の中央値 |
+| --- | --- | --- |
+| 250m 未満 | 1,491 | 19.9% |
+| 250〜500m | 1,729 | 14.3% |
+| 500m〜1km | 1,545 | 11.8% |
+| 1〜2km | 1,042 | 11.4% |
+| 2km 以上 | 702 | 12.4% |
+
+- 地点どうしが近いのは価格の差が大きい都心や駅前なので、近いほど誤差が大きくなります
+- 推計に使っていない実際の取引（商業地の更地、2025 年 1 月〜2026 年 6 月、3 件以上ある 196 地区）の地区ごとの中央値と比べると、誤差の中央値は 23.7% です。最寄りの地点の価格では 27.4% で、この差は地区の選び方で入れ替わることがある大きさです
+- 取引 1 件ごとでは誤差の中央値は 29.1% で、低め・高めの幅に入る取引は 54% です。取引の価格は土地の広さ・形・前の道路の幅で大きく変わります
