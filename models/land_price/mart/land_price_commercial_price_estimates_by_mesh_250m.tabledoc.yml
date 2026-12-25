@@ -6,23 +6,19 @@ description:
   ja: |-
     商業地の 1㎡ あたりの価格を、250m メッシュごとに Queria が推計した値です。公表値や鑑定評価ではありません。1 行は、商業地域・近隣商業地域がかかるメッシュか、地価公示・都道府県地価調査の商業地の地点があるメッシュ 1 つです。
 
-    - 近くの地点の価格・用途地域と容積率・人口・店舗の数・駅の乗降客数から推計しています
     - 値は、メッシュの中心のあたりにある標準的な商業地の価格の目安です。土地の広さ、形、前の道路の幅による違いは入っていません
     - 地価公示の商業地 6,509 地点を隠して当てたときの誤差の中央値は 14.0% です。最寄りの商業地の地点の価格をそのまま使うと 27.4% です（2026 年の地点で測った値）
     - 価格が高い都心ほど誤差が大きくなります。1㎡ 300 万円以上の 336 地点では誤差の中央値が 25.7% で、推計値は実際の価格より 13% ほど低く出ます。低め・高めの幅に入る地点も 61% です
-    - 低め・高めの値は、隠した地点の約 8 割が入る幅です。実際の取引価格はこれより大きく散らばります
-    - 商業地の地点から離れたメッシュは確かめられる地点が少ないため、nearest_commercial_point_distance_m も確認してください
-    - 毎月作り直し、一番新しい年の値だけを収録しています
+
+    そのほかの注意は、このテーブルのガイドにあります。
   en: |-
     Commercial land prices per square meter, estimated by Queria for each 250 m mesh. These are not published prices or appraisals. Each row is one mesh that overlaps a commercial or neighborhood commercial zone, or that contains a commercial point of the Land Market Value Publication or the Prefectural Land Price Survey.
 
-    - The estimates are based on prices at nearby points, zoning and floor area ratio, population, the number of stores, and station passengers.
-    - A value is a guide to the price of a standard commercial lot around the center of the mesh. It does not reflect lot size, lot shape, or the width of the front road.
-    - When 6,509 commercial points of the Land Market Value Publication were hidden and estimated, the median error was 14.0%. Using the price of the nearest commercial point as is gave 27.4% (measured on the 2026 points).
-    - The error grows where prices are high, in city centers. At the 336 points priced at 3 million yen per square meter or more, the median error was 25.7%, the estimates were about 13% lower than the actual prices, and 61% of the points fell within the low and high values.
-    - The low and high values are the range that holds about 80% of the hidden points. Actual transaction prices vary more than this.
-    - Few points are available to check meshes far from a commercial point. Check nearest_commercial_point_distance_m as well.
-    - The table is rebuilt every month and holds only the latest year.
+    - A value is a guide to the price of a standard commercial lot around the center of the mesh. It does not reflect lot size, lot shape, or the width of the front road
+    - When 6,509 commercial points of the Land Market Value Publication were hidden and estimated, the median error was 14.0%. Using the price of the nearest commercial point as is gave 27.4% (measured on the 2026 points)
+    - The error grows where prices are high, in city centers. At the 336 points priced at 3 million yen per square meter or more, the median error was 25.7%, the estimates were about 13% lower than the actual prices, and 61% of the points fell within the low and high values
+
+    Other notes are in the guide for this table.
 sources: [reinfolib, gis, e-stat, ksj, poi]
 columns:
   - name: mesh_code
