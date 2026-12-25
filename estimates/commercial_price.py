@@ -18,6 +18,8 @@ COMMERCIAL = USES.index("商業地")
 FOLDS = 5
 # 値の幅を分けて決める、一番近い商業地の地点までの距離 (m) の区切り
 DISTANCE_BINS = [250, 500, 1000, 2000]
+# 精度を分けて確かめる、地点の価格 (円/㎡) の区切り
+PRICE_BINS = [100_000, 300_000, 1_000_000, 3_000_000]
 ROUNDS = 1200
 # スレッドの数で足し算の順が変わると値が変わるので、1 スレッドに固定する
 PARAMS = dict(objective="l2", learning_rate=0.05, num_leaves=63, min_data_in_leaf=20, feature_fraction=0.8,
@@ -143,13 +145,21 @@ def accuracy(hidden):
         low, high = limits(hidden[hidden.fold != k]).loc[np.digitize(rows.distance_m, DISTANCE_BINS)].values.T
         return pd.Series(np.exp(rows.log_price - rows.predicted)).between(low, high)
 
-    bins = np.digitize(hidden.distance_m, DISTANCE_BINS)
+    def by(bins):
+        """区分ごとの地点の数、誤差の中央値、推計値 ÷ 実際の価格の中央値、幅に入る割合 (%)"""
+        return {int(b): (len(rows), median_error("predicted", rows),
+                         round(float(np.exp(np.median(rows.predicted - rows.log_price))), 2),
+                         round(float(covered[rows.index].mean()) * 100, 1))
+                for b, rows in hidden.groupby(bins)}
+
+    covered = pd.concat(map(inside, range(FOLDS)))
     return {
         "points": len(hidden),
         "median_error_pct": median_error("predicted"),
         "nearest_point_median_error_pct": median_error("nearest"),
-        "median_error_pct_by_distance": {int(b): (len(rows), median_error("predicted", rows)) for b, rows in hidden.groupby(bins)},
-        "range_coverage_pct": round(float(pd.concat(map(inside, range(FOLDS))).mean()) * 100, 1),
+        "by_distance": by(np.digitize(hidden.distance_m, DISTANCE_BINS)),
+        "by_price": by(np.digitize(np.exp(hidden.log_price), PRICE_BINS)),
+        "range_coverage_pct": round(float(covered.mean()) * 100, 1),
     }
 
 
