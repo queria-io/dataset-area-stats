@@ -1,0 +1,102 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁目別・建築年別の住宅の棟数
+  en: Residential buildings by town (chome) and construction period
+description:
+  ja: |-
+    町丁目ごとに、住宅の棟数を建築年の区分別に数えた表です。PLATEAU の建物を数えた値で、推計は含みません。1 行は、国勢調査の小地域 1 つの用途 1 つです。
+
+    - 収録しているのは、用途が「住宅」の建物の半分以上に建築年がある市区町村だけです
+    - 建築年が不明の建物は construction_year_unknown_count に入ります。割合を求めるときは、building_count からこの数を引いた値を分母にしてください
+    - 調査より後に建った建物は含みません。調査の年は市区町村によって異なります
+  en: |-
+    Number of residential buildings in each town (chome) by construction period. The values are counts of buildings in PLATEAU and contain no estimates. Each row covers one use type in one small area of the Population Census.
+
+    - Only municipalities where at least half of the buildings with the use "住宅" (house) have a construction year are included.
+    - Buildings with no construction year are counted in construction_year_unknown_count. To calculate shares, subtract this from building_count and use the result as the denominator.
+    - Buildings constructed after the survey are not included. The survey year differs by municipality.
+primary_key: [key_code, usage]
+sources: [plateau, gis]
+columns:
+  - name: key_code
+    title:
+      ja: 小地域コード
+      en: Small area code
+    description:
+      ja: e_stat の境界・国勢調査のテーブルの小地域コードと同じです
+      en: Same as the small area code in the e_stat boundary and Population Census tables
+    entity: small_area
+  - name: prefecture_code
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    entity: prefecture
+  - name: city_code
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 令和2年国勢調査の時点。政令指定都市は区のコード
+      en: As of the 2020 Population Census. Ward codes for designated cities
+    entity: city
+  - name: area_name
+    title:
+      ja: 町丁目名
+      en: Town and chome name
+  - name: usage
+    title:
+      ja: 用途
+      en: Use
+    description:
+      ja: 住宅・共同住宅・店舗等併用住宅・店舗等併用共同住宅・作業所併用住宅
+      en: House, apartment building, house with shop, apartment building with shops, house with workshop
+    dimension: categorical
+  - name: building_count
+    title:
+      ja: 棟数
+      en: Number of buildings
+    description:
+      ja: 建築年が不明の建物を含みます。共同住宅も 1 棟を 1 と数えるため、住戸の数とは異なります
+      en: Includes buildings with no construction year. An apartment building counts as one, so this differs from the number of dwellings
+  - name: built_1970_or_earlier_count
+    title:
+      ja: 1970 年以前の棟数
+      en: Buildings built in 1970 or earlier
+  - name: built_1971_1980_count
+    title:
+      ja: 1971〜1980 年の棟数
+      en: Buildings built in 1971–1980
+  - name: built_1981_1990_count
+    title:
+      ja: 1981〜1990 年の棟数
+      en: Buildings built in 1981–1990
+  - name: built_1991_2000_count
+    title:
+      ja: 1991〜2000 年の棟数
+      en: Buildings built in 1991–2000
+  - name: built_2001_2010_count
+    title:
+      ja: 2001〜2010 年の棟数
+      en: Buildings built in 2001–2010
+  - name: built_2011_or_later_count
+    title:
+      ja: 2011 年以降の棟数
+      en: Buildings built in 2011 or later
+  - name: construction_year_unknown_count
+    title:
+      ja: 建築年が不明の棟数
+      en: Buildings with unknown construction year
+  - name: survey_year
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 建築年のもとになった都市計画基礎調査の年。複数あるときは一番新しい年で、原典に無いときは NULL
+      en: Year of the city planning basic survey that the construction years are based on. The latest year when there are several; NULL when the source does not give it
+  - name: source_year
+    title:
+      ja: データの年度
+      en: Data fiscal year
+    description:
+      ja: PLATEAU のデータの年度。複数あるときは一番新しい年度
+      en: Fiscal year of the PLATEAU data. The latest year when there are several
