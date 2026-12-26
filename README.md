@@ -2,7 +2,7 @@
 
 町丁目・メッシュ・市区町村などの地域ごとの指標を、SQL で集計できるテーブルにしたデータセットです。ほかの Queria のデータセットを読んで、地域コードごとの値にしたものを収録しています。
 
-- 地点の値を地域にまとめたもの（地価公示の地点を町丁目ごとに、など）
+- 地点や建物の値を地域にまとめたもの（地価公示の地点や、住宅の建築年を町丁目ごとに、など）
 - いくつかのデータセットを合わせたもの
 - いくつかのデータセットから推計したもの（250m メッシュごとの商業地の地価など）
 
@@ -10,7 +10,7 @@
 
 ## 出典と利用条件
 
-Queria の公開データセット reinfolib・e_stat・japan_address_code・nlftp・poi を読んで作ります。
+Queria の公開データセット reinfolib・e_stat・japan_address_code・nlftp・poi・plateau を読んで作ります。
 
 | 原典 | 使うテーブル |
 | --- | --- |
@@ -20,6 +20,7 @@ Queria の公開データセット reinfolib・e_stat・japan_address_code・nlf
 | [国土数値情報 鉄道・駅別乗降客数](https://nlftp.mlit.go.jp/ksj/)（国土交通省） | `nlftp.railway.stations`、`nlftp.railway.passengers_by_station_annual` |
 | 店舗・施設（Queria の [poi](https://queria.io/datasets/queria/poi)。自治体の営業許可の台帳・公的な施設一覧・AllThePlaces・Overture Maps Foundation Places） | `poi.places.places` |
 | [アドレス・ベース・レジストリ](https://dataset.address-br.digital.go.jp/)（デジタル庁） | `japan_address_code.real_estate.trade_district_small_areas` |
+| [3D都市モデル（Project PLATEAU）](https://www.geospatial.jp/ckan/dataset/plateau)（国土交通省、各地方公共団体） | `plateau.buildings.buildings` |
 
 - 元データの利用規約に従います
 - 不動産情報ライブラリ: 「このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。」
@@ -30,6 +31,7 @@ Queria の公開データセット reinfolib・e_stat・japan_address_code・nlf
 | --- | --- |
 | `land_price.price_by_small_area_annual` | 町丁目ごとの地価の目安。1 行が国勢調査の小地域 1 つの 1 年 |
 | `land_price.commercial_price_estimates_by_mesh_250m` | 250m メッシュごとの商業地の地価の推計値。1 行がメッシュ 1 つ |
+| `buildings.residential_buildings_by_small_area` | 町丁目ごとの、住宅の建築年別の棟数。1 行が国勢調査の小地域 1 つの用途 1 つ |
 
 ## 使い方
 
@@ -49,6 +51,18 @@ SELECT mesh_code, estimated_price_yen_per_m2, estimated_price_low_yen_per_m2, es
 FROM area_stats.land_price.commercial_price_estimates_by_mesh_250m
 WHERE city_code = '13104'
 ORDER BY estimated_price_yen_per_m2 DESC
+LIMIT 10;
+```
+
+札幌市中央区の、1980 年以前に建った住宅の割合が高い町丁目（建築年が分かる住宅が 50 棟以上）:
+
+```sql
+SELECT area_name,
+       building_count - construction_year_unknown_count AS known_count,
+       round(100.0 * (built_1970_or_earlier_count + built_1971_1980_count) / known_count, 1) AS pct_1980_or_earlier
+FROM area_stats.buildings.residential_buildings_by_small_area
+WHERE city_code = '01101' AND usage = '住宅' AND known_count >= 50
+ORDER BY pct_1980_or_earlier DESC
 LIMIT 10;
 ```
 
@@ -93,3 +107,12 @@ Queria が推計した値です。公表値や鑑定評価ではありません�
 - 地点どうしが近いのは価格の差が大きい都心や駅前なので、近いほど誤差が大きくなります
 - 推計に使っていない実際の取引（商業地の更地、2025 年 1 月〜2026 年 6 月、3 件以上ある 196 地区）の地区ごとの中央値と比べると、誤差の中央値は 23.7% です。最寄りの地点の価格では 27.4% で、この差は地区の選び方で入れ替わることがある大きさです
 - 取引 1 件ごとでは誤差の中央値は 29.1% で、低め・高めの幅に入る取引は 54% です。取引の価格は土地の広さ・形・前の道路の幅で大きく変わります
+
+## 住宅の建築年別の棟数（buildings.residential_buildings_by_small_area）の作り方
+
+- PLATEAU の建物（`plateau.buildings.buildings`）のうち、用途が住宅・共同住宅・店舗等併用住宅・店舗等併用共同住宅・作業所併用住宅のものを、建物の代表点が入る小地域ごとに数えます。推計はしていません
+- 収録しているのは、用途が「住宅」の建物の半分以上に建築年がある市区町村だけです。それより少ない市区町村では、新しい建物だけに建築年が入っていることがあり、内訳が実際と大きくずれます
+- 建築年は原典の値のままです。同じ年の棟数が不自然に多い市区町村もあるため、区分の境に近い年の建物は前後の区分に入っている可能性があります
+- 用途が「不明」の建物は数えません。原典の用途に不明が多い市区町村では、実際の住宅の数より少なくなります
+- 小地域の境界に入らない建物と、市区町村の境で隣の市区町村の小地域に入る建物は数えません。全体で約 1%、富士市では約 1 割です
+- 調査より後に建った建物は含みません。`survey_year` と `source_year` で時点を確認してください

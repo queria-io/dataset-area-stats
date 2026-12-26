@@ -1,6 +1,6 @@
 """地域ごとの指標を作る。
 
-元は Queria の公開データセット（reinfolib・e_stat・japan_address_code・nlftp・poi）で、取得はしない。dbt だけを回す。
+元は Queria の公開データセット（reinfolib・e_stat・japan_address_code・nlftp・poi・plateau）で、取得はしない。dbt だけを回す。
 """
 
 import logging

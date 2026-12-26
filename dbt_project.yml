@@ -28,3 +28,6 @@ models:
         +materialized: build_table
         +database: memory
         +schema: main
+    buildings:
+      stg:
+        +materialized: ephemeral
