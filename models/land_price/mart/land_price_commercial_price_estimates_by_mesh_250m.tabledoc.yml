@@ -19,6 +19,7 @@ description:
     - The error grows where prices are high, in city centers. At the 336 points priced at 3 million yen per square meter or more, the median error was 25.7%, the estimates were about 13% lower than the actual prices, and 61% of the points fell within the low and high values
 
     Other notes are in the guide for this table.
+primary_key: [mesh_code, year]
 sources: [reinfolib, gis, e-stat, ksj, poi]
 columns:
   - name: mesh_code

@@ -15,6 +15,7 @@ description:
     - Values are aggregated by town (the first 9 digits of key_code), so all chome in the same town share the same values.
     - Trade values cover the three years up to the given year. Summing trade_count across towns therefore counts some transactions more than once.
     - Values for towns with few observations are not reliable. Check land_point_count and trade_count as well.
+primary_key: [key_code, year]
 sources: [reinfolib, gis]
 columns:
   - name: key_code
