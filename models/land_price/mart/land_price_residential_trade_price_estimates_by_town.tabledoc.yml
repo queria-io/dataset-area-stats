@@ -19,6 +19,7 @@ description:
     - The error grows where the district had few transactions in the previous two years: 15.6% with five or more, 19.6% with one to four, and 24.9% with none. Check recent_trade_count as well
 
     Other notes are in the guide for this table.
+primary_key: [town_code, year, quarter]
 sources: [reinfolib, gis, e-stat, ksj, poi]
 columns:
   - name: town_code
