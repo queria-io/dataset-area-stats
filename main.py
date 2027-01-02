@@ -27,7 +27,8 @@ def published_version(repository):
 
 def main():
     # 読むバージョンを始めに固定し、途中で上流が公開し直されても同じものを読む
-    os.environ.update({name: published_version(url) for url, name in UPSTREAM.findall(Path("profiles.yml").read_text())})
+    if not os.environ.get("UPSTREAM_CATALOGS"):
+        os.environ.update({name: published_version(url) for url, name in UPSTREAM.findall(Path("profiles.yml").read_text())})
     dbt = dbtRunner()
     for args in (["deps"], ["run"], ["docs", "generate"]):
         if not dbt.invoke(args).success:

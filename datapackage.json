@@ -1,4 +1,12 @@
 {
+  "dependencies": {
+    "e_stat": "queria/e_stat@*",
+    "japan_address_code": "queria/japan_address_code@*",
+    "nlftp": "queria/nlftp@*",
+    "plateau": "queria/plateau@*",
+    "poi": "queria/poi@*",
+    "reinfolib": "queria/reinfolib@*"
+  },
   "name": "area_stats",
   "title": {
     "ja": "地域ごとの指標",
